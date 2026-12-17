@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+set -eu
+VERSION=9.2.1
+BASE="${GRADLE_USER_HOME:-$HOME/.gradle}/wrapper/dists/gradle-${VERSION}-bin/gioh"
+BIN="$BASE/gradle-${VERSION}/bin/gradle"
+if [ ! -x "$BIN" ]; then
+  mkdir -p "$BASE"
+  ARCHIVE="$BASE/gradle-${VERSION}-bin.zip"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL "https://services.gradle.org/distributions/gradle-${VERSION}-bin.zip" -o "$ARCHIVE"
+  else
+    echo "curl is required to download Gradle ${VERSION}." >&2; exit 1
+  fi
+  unzip -q -o "$ARCHIVE" -d "$BASE"
+fi
+exec "$BIN" "$@"

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gioh",
+  "version": "${version}",
+  "name": "GIOH CLIENT",
+  "description": "A clean, customizable client-side interface and HUD for Minecraft.",
+  "authors": ["GIOH"],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": { "client": ["de.gioh.client.GiohClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
